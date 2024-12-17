@@ -1,14 +1,12 @@
 # .bashrc
 
-# prompt before overwrite
-#alias rm='rm -i'
-#alias cp='cp -i'
-#alias mv='mv -i'
-
 # Source global definitions
 if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
+
+# Enable vim commands in bash
+set -o vi
 
 # Setting the HISTFILESIZE and HISTSIZE variables to
 # an empty string makes the bash history size unlimited.
@@ -16,43 +14,8 @@ fi
 export HISTFILESIZE=
 export HISTSIZE=
 
-#############################
-# BASH/PROMPT CUSTOMIZATION #
-#############################
-#USER="\e[96m\e[48;5;16m"
-#HI="\e[0;34m"
-#USER="\e[0;96m"
-#BRACKET="\e[0;93m"
-#RESET="\e[m"
-##
-#FIRST_PART_PS1="${BRACKET}[${RESET}${HI}\u${RESET}${BRACKET}@"
-#SECOND_PART_PS1="${RESET}${HI}\h${RESET}:${BRACKET}\w${RESET}${BRACKET}]${RESET}${HI}\$ ${RESET}"
-#PS1=${FIRST_PART_PS1}${SECOND_PART_PS1}
-
-#export PS1="\u@\h:[\w]\\$\[$(tput sgr0)\]"
-# To see colors go to ~/github/thorgeir/utils and python print_colors.py.
-# tweak colors to get example like "9;2;93m"
-
-
-# export PS1="\[\033[38;5;3m\]\u\[$(tput sgr0)\]\[\033[38;5;7m\]@\[$(tput sgr0)\]\[\033[38;5;3m\]\h\[$(tput sgr0)\]\[\033[38;5;7m\]:[\[$(tput sgr0)\]\[\033[9;2;93m\]\w\[$(tput sgr0)\]\[\033[38;5;7m\]]\[$(tput sgr0)\]\n"
-# export PS1="\[\033[38;5;3m\]\u\[$(tput sgr0)\]\[\033[38;5;7m\]@\[$(tput sgr0)\]\[\033[38;5;3m\]\h\[$(tput sgr0)\]\[\033[38;5;7m\]:[\[$(tput sgr0)\]\[\033[9;2;93m\]\w\[$(tput sgr0)\]\[\033[38;5;7m\]]\[$(tput sgr0)\]\n"
-export PS1="\[\033[38;5;3m\]\u\[$(tput sgr0)\]\[\033[38;5;7m\]@\[$(tput sgr0)\]\[\033[38;5;3m\]\h\[$(tput sgr0)\]\[\033[38;5;7m\]:[\[$(tput sgr0)\]\[\033[2;93m\]\w\[$(tput sgr0)\]\[\033[38;5;7m\]]\[$(tput sgr0)\]\n"
-
-    #export PS1=" \w $ "
-
-#export PS1="\[\033[38;5;3m\]\u\[$(tput sgr0)\]\[\033[38;5;7m\]@\[$(tput sgr0)\]\[\033[38;5;3m\]\h\[$(tput sgr0)\]\[\033[38;5;7m\]:[\[$(tput sgr0)\]\[\033[9;2;93m\]\w\[$(tput sgr0)\]\[\033[38;5;7m\]]\\$\[$(tput sgr0)\] "
-
-#PS1="\[\033[0;0m\]\[\033[0;34m\]thorgeir\[\033[0;0m\]@\[\033[0;34m\]\h:\[\033[1;93m\]\w\[\033[0;0m\]$ "
-#export PS1="\[\033[0;0m\]\[\e[32;40m\]\u\[\e[m\]@\[\e[33m\]\h\[\e[m\]\[\e[33m\]:\[\e[m\]\[\e[32m\]\w\[\e[m\]\[\e[37m\]\\$\[\e[m\] "
-           #"\[\033[0;0m\]\[\033[0;31m\]root\[\033[0;0m\]"
-#PS1="\e[0;93m[\e[m\e[0;34m\u\e[m\e[0;93m@\e[m\e[0;34m\h\e[m:\e[0;93m\w\e[m\e[0;93m]\e[m\e[0;34m$ \e[m"
-
-#PS1="${BRACKET}[\u${USER}@${RESET}${BRACKET}\h${RESET} ${USER}\W${RESET}${BRACKET}]\$ ${RESET}"
-
-#$PS1="[\[\033[0;0m\]\[\033[0;0m\]thorgeir\[\033[0;0m\]@\[\033[0;32m\]\h \[\033[1;31m\]\W \[\033[0;0m\]]$ "
-
-# Enable vim commands in bash
-set -o vi
+# Display the current directory in the titlebar.
+PROMPT_COMMAND='echo -en "\033]0;$PWD\007"'
 
 # Enable vim in sudoedit.
 export EDITOR=vim
@@ -67,18 +30,15 @@ export LD_LIBRARY_PATH=/usr/local/lib
 # For the mdv tool (terminal markdown viewer)
 export MDV_THEME=995.1179
 
+#############################
+# BASH/PROMPT CUSTOMIZATION #
+#############################
+export PS1="\[\033[38;5;3m\]\u\[$(tput sgr0)\]\[\033[38;5;7m\]@\[$(tput sgr0)\]\[\033[38;5;3m\]\h\[$(tput sgr0)\]\[\033[38;5;7m\]:[\[$(tput sgr0)\]\[\033[2;93m\]\w\[$(tput sgr0)\]\[\033[38;5;7m\]]\[$(tput sgr0)\]\n"
+
+
 external_ip () {
     echo "curl ipinfo.io/ip"
     curl ipinfo.io/ip
-}
-
-update_pi_monitoring () {
-    # TODO Do more stuff.
-    ssh -t alarm "
-        sudo su alarm
-        cd /home/alarm/python/
-        git status
-    "
 }
 
 reload_bash () {
@@ -86,15 +46,9 @@ reload_bash () {
     xrdb ~/.Xdefaults
     reset
 }
-#transset-df --actual .9
 
 # Uncomment the following line if you don't like systemctl's auto-paging feature:
 # export SYSTEMD_PAGER=
-
-# User specific aliases and functions
-
-# more information:
-# http://unix.stackexchange.com/questions/9123/is-there-a-one-liner-that-allows-me-to-create-a-directory-and-move-into-it-at-th
 
 wifi_list() {
     nmcli device wifi
@@ -143,22 +97,6 @@ get_mysqlw_win_id () {
     xwininfo -name "MySQL Workbench" | head -n 2 | tail -n 1 | awk '{ print $4; }'
 }
 
-# When mysql workbench is fired up, it will get 6% trancparency.
-mysql-workbench-transparent () {
-    mysql-workbench &
-    sleep 8 && transset-df --id `get_slack_win_id` 0.94 &
-}
-
-# When slack is fired up, it will get 6% trancparency.
-slack-transparent () {
-    slack &
-    sleep 8 && transset-df --id `get_mysqlw_win_id` 0.94 &
-}
-
-# Display the current directory in the titlebar.
-PROMPT_COMMAND='echo -en "\033]0;$PWD\007"'
-#wname() { echo -en "\033]0;$@\007"; }
-
 ########
 # NEED #
 ########
@@ -168,7 +106,8 @@ battery () {
 }
 
 todo () {
-    vim -n ~/git/lab/thorgeir/worklogs/worklogs/todo.log
+    # vim -n ~/git/lab/thorgeir/worklogs/worklogs/todo.log
+    vim -n ~/work/todos/todo.md
 }
 
 todomd () {
@@ -224,37 +163,6 @@ vmstart () {
     sudo vagrant up
 }
 
-# ssh to server with vi as a terminal navigator.
-
-#ssh_recursive_count=0
-#origin
-#ssh () {
-#    if [[ $ssh_recursive_count -gt 0 ]]; then
-#        ssh_recursive_count=0
-#    else
-#        ssh_recursive_count=$((ssh_recursive_count))
-#        /bin/ssh $@ -lt 'bash -o vi';
-#    fi
-#}
-
-drone () {
-    drone_nr=${1}
-    /bin/ssh drone${drone_nr} -t 'cd /export/unicomplex_data/unicomplex ; bash --login -o vi'
-}
-
-droneash1 () {
-    drone_nr=${1}
-    ssh drone@prd-unicomplex-ash1-0${drone_nr}.threatlab.ash1.cynet \
-        -i ~/.ssh/drone_rsa \
-        -t 'cd /export/unicomplex_data/unicomplex ; bash --login -o vi'
-}
-
-dronelf () {
-    drone_nr=${1}
-    ssh drone@prd-unicomplex-ash1-0${drone_nr}.threatlab.ash1.cynet \
-        -i ~/.ssh/drone_rsa \
-        -t 'cd /export/unicomplex_data/unicomplex ; bash --login -o vi'
-}
 
 
 #######################
@@ -320,22 +228,6 @@ c3random_drone () {
     $cmd
 }
 
-#c3thorgeir (){
-#    user='thorgeir'
-#    host='c3dev-thorgeir01.amadis.com'
-#    ssh $user'@'$host
-#}
-#
-#c3devcuckoo (){
-#    sshvi $1'@c3devcuckoo01.amadis.com'
-#}
-
-c3_api_drone13 (){
-    user='thorgeir'
-    host='c3unicmplx13.amadis.com'
-    ssh $user'@'$host
-}
-
 # ssh to server with vi as a terminal navigator.
 sshvi () { ssh $@ -t 'bash -o vi'; }
 
@@ -346,72 +238,19 @@ sshvi () { ssh $@ -t 'bash -o vi'; }
 #}
 
 vpnoffice () {
-    cd ~
-    # old method (RSA)
-    # sudo openvpn --config ~/openvpn/office.ovpn
-    # add username and password (thorgeir, 3jZhpd####)
-
-    # new method (DUO)
-    sudo openvpn --auth-retry interact --config ~/openvpn3/client.ovpn
-    # thorgeirs, SG**.01, push, <iphone DUO>,
+    # Old method: openvpn --auth-retry interact --config ~/openvpn3/client.ovpn
+    openvpn3 session-start --config ~/vpn-configs/profile-193.ovpn
+    # Use old jira.corp.cyren.com credential.
 }
 
-vpnoffice_via_duo () {
-    cd ~
-    # old method (RSA)
-    # sudo openvpn --config ~/openvpn/office.ovpn
-    # add username and password (thorgeir, 3jZhpd####)
-
-    # new method (DUO)
-    sudo openvpn --auth-retry interact --config ~/openvpn3/client.ovpn
-    # thorgeirs, SG**.., push, <iphone DUO>,
-    # Update 4. mars 2018: thorgeirs/SG..6! and wait for 4 sec. and then type push.
-    # Update 19. may 2018: thorgeirs/SG..1 and wait for 4 sec. and then type push.
-    # Update Mon Sep 17 16:57:00 GMT 2018: thorgeirs/KBVe...01! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Wed Nov 28 20:07:33 UTC 2018: thorgeirs/KBVe...02! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Sun Jan 20 19:14:40 UTC 2019: thorgeirs/KBVe...03! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Fri Jul 12 11:25:37 UTC 2019: thorgeirs/KBVe...04! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Wed Sep 18 16:36:56 UTC 2019: thorgeirs/KBVe...05! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Tue Dec  3 16:03:48 UTC 2019: thorgeirs/KBVe...06! (mail.cyren.com) and wait for 4 sec. and then type push.
-    # Update Wed Mar 11 18:33:11 UTC 2020: thorgeirs/KBVe...07! (mail.cyren.com) and wait for 4 sec. and then type push.
-
-
-
-    # Connect to ber1, for example to be able to use vncviewer.
-    #sudo route add -net 10.105.54.0/24 gw 172.30.232.1 tun0
-
-    # Connect to C3
-    #sudo route add -net 10.3.0.0/16 gw 172.30.232.1 tun0
-    # OR #
-    #sudo route add -net 10.3.0.0/16 gw 172.30.236.1 tun0
+openvpn-stop () {
+    ACTIVE_SESSIONS=$(openvpn3 sessions-list | grep -i 'path' | awk '{p=index($0, ":");print $2}')
+    echo $ACTIVE_SESSIONS
+    for instance in $ACTIVE_SESSIONS; do
+        openvpn3 session-manage --disconnect --session-path ${instance};
+    done
 }
 
-vpnc4 () {
-    cd ~
-    # old method (RSA)
-    # sudo openvpn is the version 2.3
-    # openvpn is the version 2.4, we want to use that version.
-    #sudo openvpn --config ~/openvpn/c4.ovpn
-    # add username and password
-    # (thsigurdsson, [pin to RSA app] then passw. is the RSA token number)
-
-    # Last update: 2018-03-07
-    sudo /root/Downloads/openvpn-2.4.5/src/openvpn/openvpn --config /home/thorgeir/openvpn/c4.ovpn
-    #sudo su --command="/home/thorgeir/Downloads/openvpn-2.4.5/src/openvpn --config /home/thorgeir/openvpn/c4.ovpn"
-    #        --shell=/bin/bash root
-    # add username and password
-    # (thsigurdsson,  </a...!>:push)
-}
-
-#sshoffice () {
-#    ssh thorgeir@10.101.1.14
-#    # add thorgeir's password (6oN...)
-#    # now you are connected
-#}
-#
-#sshdev () {
-#    ssh thorgeir@10.3.80.41
-#}
 
 forticlient () {
     #cp /etc/resolv.conf /tmp/resolv.conf.backup && (sleep 60; sudo cp -f /tmp/resolv.conf.backup /etc/resolv.conf) &
@@ -452,6 +291,7 @@ vpnc3 () {
     sudo openvpn --auth-retry interact --config ~/openvpn/c3-duo-openvpn.conf
     # add username and password (thsigurdsson, /asolf...#:push)
 }
+
 ##############
 ## DISPLAYS ##
 ##############
@@ -711,13 +551,17 @@ tmux_panes_filelines() {
     done
 }
 
+kd () {
+    kubectl --context=dev-qlab-oidc $@
+}
+
 #
 # Kubernetes
 #  ~~~~~~~~
 kc () {
     # Choose kubernetes context and namespace.
-    kubectl-ctx
-    kubectl-ns
+    kubectx
+    kubens
     kubectl get pods
 }
 
@@ -1338,10 +1182,10 @@ export PERL5LIB="/home/thorgeir/perl5/lib/perl5:$PERL5LIB";
 
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
-#source /usr/share/bash-completion/bash_completion
-#source <(kubectl completion bash)
-#alias k=kubectl
-#complete -F __start_kubectl k
+source /usr/share/bash-completion/bash_completion
+source <(kubectl completion bash)
+alias k=kubectl
+complete -F __start_kubectl k
 
 #source ~/git/hub/jonmosco/kube-ps1/kube-ps1.sh
 #PS1='[\u@\h \W $(kube_ps1)]\$ '
@@ -1609,7 +1453,7 @@ travelshift_hdmi1 () {
 
 pacman_update () {
     # Update the keyrings before
-    sudo pacman -S archlinux-keyring
+    sudo pacman -S --needed archlinux-keyring
     # Update packages
     sudo pacman -Syu
 }
@@ -1617,6 +1461,11 @@ pacman_update () {
 pu () {
     # Shortcut for pacman update
     pacman_update
+}
+
+update () {
+    pacman_update
+    yay -Syu --devel
 }
 
 pi () {
@@ -1985,6 +1834,35 @@ sp3 () {
     set_python3
 }
 
+i3config () {
+   vim ~/.config/i3/config 
+}
+
+varist-dev () {
+    cd ~/git/hub/varist-dev/
+}
+
+timewid () {
+    # Example: $ timewid varist
+    timew get dom.tracked.ids $@
+}
+
+vm-browser-start () {
+    vboxmanage snapshot kali-linux-2024.3-virtualbox-amd64 restore browser-open
+    vboxmanage startvm kali-linux-2024.3-virtualbox-amd64
+
+    echo ""
+    echo "This still need to fix the network connection between host and VM"
+    echo "I want to be able to copy URLs or files to the VM."
+}
+
+vm-browser-copy-urls () {
+   echo "This needs to be implmented" 
+   echo "See ideas here: https://chatgpt.com/c/6752cc61-b698-8001-86d7-c6e067fcef39"
+}
+
+
+
 # poetry () {
 #     # This is a hax! Make sure not use that in new syst
 #     # Override broken python-poetry (package from Arch)
@@ -1995,7 +1873,6 @@ sp3 () {
 #     # This package was installed with pipx: `pipx install poetry`.
 #     /home/thorgeir/.local/share/pipx/venvs/poetry/bin/poetry $@
 # }
-
 
 export PYENV_ROOT="$HOME/.pyenv/pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
@@ -2017,6 +1894,12 @@ export PATH=$PATH:/home/thorgeir/.pulumi/bin
 export CHEAT_USE_FZF=true
 # add Emacs doom to path
 export PATH=$PATH:/home/thorgeir/.config/emacs/bin
+export PATH=$PATH:/home/thorgeir/.emacs.d/bin
+
+# Krew is a kubectl plugin manager.
+export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
+
+
 
 # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(python3.12 -c "import sysconfig; print(sysconfig.get_config_var('LIBDIR'))")
 # >>> TRANSLATES TO >>>$LD_LIBRARY_PATH:/home/thorgeir/.pyenv/pyenv/versions/3.11.6/lib
