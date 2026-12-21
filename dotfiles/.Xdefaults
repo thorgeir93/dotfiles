@@ -1,7 +1,7 @@
 !xrdb %
 ! #(to reload)
 ! (from: help.ubuntu.com/community/TransparentTerminals)
-!URxvt.font:xft:Monaco:pixelsize=10
+!URxvt.font:xft:Monaco:pixelsize=15
 !URxvt*font: xft:Dejavu Sans Mono:pixelsize=13
 !URxvt*font: xft:Dejavu Sans Mono:pixelsize=15
 

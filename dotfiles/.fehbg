@@ -1,0 +1,2 @@
+#!/bin/sh
+feh --no-fehbg --bg-scale '/home/thorgeir/git/hub/thorgeir/wallpapers/wallpapers/varist_navy_grainy_texture.png' 

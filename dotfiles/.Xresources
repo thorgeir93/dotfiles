@@ -1,0 +1,169 @@
+!xrdb %
+! #(to reload)
+! (from: help.ubuntu.com/community/TransparentTerminals)
+!URxvt.font:xft:Monaco:pixelsize=15
+!URxvt*font: xft:Dejavu Sans Mono:pixelsize=13
+!URxvt*font: xft:Dejavu Sans Mono:pixelsize=15
+
+!URxvt*font: xft:Dejavu Sans Mono:pixelsize=13
+!URxvt*font: xft:Dejavu Sans Mono:pixelsize=13
+!URxvt*font: xft:Droid Sans Mono for Powerline:size=10
+URxvt.font: xft:Monospace:size=11,xft:Symbola:size=11
+
+!URxvt*font: xft:Dejavu Sans Mono:pixelsize=25
+
+!URxvt.font:xft:Monaco:pixelsize=11
+!URxvt.font:xft:DejaVu Sans Mono:style=Book:pixelsize=14
+URxvt.scrollBar:        false
+URxvt.tintColor:        white
+!URxvt.fading:           25 # make other terminals dark.
+URxvt.fadeColor:        black
+URxvt.shading:          100
+URxvt.inheritPixmap:    true
+URxvt.pointerColor:     black
+URxvt.pointerColor2:    white
+!urxvt*blurRadius: 5
+Xft.antialias:true
+! fading: how much other terminals fade out.
+
+URxvt.geometry: 400x400
+
+URxvt.perl-ext-common: default,tabbed,matcher,resize-font,-tabbed
+URxvt.url-launcher: xdg-open
+URxvt.matcher.button: C1
+
+URxvt.colorIT:      #87af5f
+URxvt.colorBD:      #d7d7d7
+URxvt.colorUL:      #87afd7
+
+Xft.dpi: 100
+
+!! ( from the web )
+!!black
+!*.color0:       #282a2e
+!*.color8:       #373b41
+!
+!! red
+!*.color1:       #a54242
+!*.color9:       #cc6666
+!
+!! green
+!*.color2:       #8c9440
+!*.color10:      #b5bd68
+!
+!! yellow
+!*.color3:       #de935f
+!*.color11:      #f0c674
+!
+!! blue
+!*.color4:       #5f819d
+!*.color12:      #81a2be
+!
+!! magenta
+!*.color5:       #85678f
+!*.color13:      #b294bb
+!
+!! cyan
+!*.color6:       #5e8d87
+!*.color14:      #8abeb7
+!
+!! white
+!*.color7:       #707880
+!*.color15:      #c5c8c6
+
+! Man page colors ?
+!URxvt.colorIT:      #87af5f
+!URxvt.colorBD:      #d7d7d7
+!URxvt.colorUL:      #87afd7
+!
+! black
+!!*.color0:       #111111
+!!*.color8:       #111111
+!!
+!!! red
+!!*.color1:       #8f423c
+!!*.color9:       #eeaa88
+!!
+!!! green
+!!*.color2:       #bbbb88
+!!*.color10:      #ccc68d
+!!
+!!! yellow
+!!*color3:        #b58900
+!!*color11:       #797979
+!!
+!!! blue
+!!*.color4:       #e0ba69
+!!*.color12:      #c9b957
+!!
+!!! magenta
+!!*.color5:       #709289
+!!*.color13:      #ffcbab
+!!
+!!! cyan
+!!*.color6:       #d13516
+!!*.color14:      #c25431
+!!
+!!! white
+!!*.color7:       #efe2e0
+!!*.color15:      #f9f1ed
+
+#include "/home/thorgeir/.config/urxvt-theme/active.xresources"
+
+! Alsamixer background color for example.
+
+! Background color in on remote dev machine when using k9s.
+! Background color in VIM word completetion box.
+*.color0:       #000000
+
+! e.g.
+!  * ssh user-thorgeir ... "kernel:"
+!  * null` in colorful jq output.
+*.color8:       #008000
+
+! red
+*.color1:       #8f423c
+*.color9:       #eeaa88
+
+! green
+! E.g. Higlight color in directories with permission 777
+! original: *.color2:       #bbbb88
+*.color2:       #ffffff
+*.color10:      #ccc68d
+
+! yellow
+*color3:        #b58900
+*color11:       #797979
+
+! blue
+! E.g. Text Color in directories with permission 777
+! original -> *.color4:       #e0ba69
+!*.color4:       #000000
+! e.g. Poetry install (was always black)
+*.color4:       #0078d4
+!! e.g. background  in nmtui
+!*.color4:       #e0ba69
+!*.color4:       #222222
+
+*.color12:      #c9b957
+!*.color12:      #000080
+
+! magenta
+*.color5:       #709289
+
+! e.g.
+!   * vim word completation background
+!   * vim json values
+*.color13:      #ffcbab
+
+! cyan
+*.color6:       #d13516
+*.color14:      #c25431
+
+! white
+! e.g.
+!   * nmtui box background
+!   * command line symbols thorgeir@MEGAS, >@<
+!*.color7:       #efe2e0
+*.color7:       #aaaaaa
+*.color15:      #f9f1ed
