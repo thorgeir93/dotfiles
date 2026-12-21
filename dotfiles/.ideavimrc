@@ -30,5 +30,14 @@ map <S-Space> <Action>(GotoNextError)
 map <leader>b <Action>(ToggleLineBreakpoint)
 map <leader>o <Action>(FileStructurePopup)
 
+map <C-b> <Action>(GotoImplementation)
+
+""" Focus on terminal ------------------------
+map <leader>t :action Terminal<CR>
+
+""" Focus back to editor ---------------------
+map <leader>e :action EditorBack<CR>
+
+
 """ Do not exit notebook cell on second escape hit
 nnoremap <Esc> :action <CR>

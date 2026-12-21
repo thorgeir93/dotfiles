@@ -296,10 +296,8 @@ nmap <F2> <ESC>O<ESC>i  - [ ] () <ESC>:noh<CR>a
 nmap <F3> :call Todo_change(g:TODO_START)<CR>
 nmap <F4> :call Todo_change(g:TODO_BLOCK)<CR>
 nmap <F5> :call Todo_change(g:TODO_DONE)<CR><ESC>
-"nmap <F6> <ESC>?.*\S.*\n<CR>jjO# <ESC>:r !date +\%Y-\%m-\%d<ESC>kJj:noh<CR><ESC><F2><ESC>:call Todo_init()<CR><ESC>o<ESC>kA
 nmap <F6> <ESC>?.*\S.*\n<CR>jjO# <ESC>:r !date +\%Y-\%m-\%d<ESC>kJj:noh<CR><ESC><ESC>:call Todo_init()<CR><ESC>o<ESC>kA
-nnoremap <F8> :set number!<CR>:set relativenumber!<CR>
-" nmap <F8> :call ClearInsideParenthesis()<CR>
+nnoremap <F7> :set number!<CR>:set relativenumber!<CR>
 nnoremap <F9> :set list!<CR>
 
 
@@ -687,3 +685,6 @@ endfunction
 
 " Map F10 to toggle paste mode
 nnoremap <F11> :call TogglePasteMode()<CR>
+
+" Added to enable active text highlight copy (paste with middle button on mouse)
+set mouse=

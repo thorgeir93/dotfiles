@@ -1,8 +1,17 @@
 [user]
-	email = thorgeir@travelshift.com
-	name = Þorgeir Eyfjörð Sigurðsson
+	email = thorgeirsig@proton.me
+	name = thorgeir
+[includeIf "gitdir:~/git/hub/varist-dev/"]
+    path = ~/.gitconfig-work
 
 [includeIf "gitdir:~/git/hub/thorgeir/"]
     path = ~/.gitconfig-personal
+[url "git@github.com:"]
+	insteadOf = https://github.com/
 [init]
 	defaultBranch = main
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

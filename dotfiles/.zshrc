@@ -335,3 +335,7 @@ source ~/.aliases
 source ~/.kube/zsh_completion # Complete the words for kubectl tool.
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+# peon-ping quick controls
+alias peon="bash /home/thorgeir/.claude/hooks/peon-ping/peon.sh"
+[ -f /home/thorgeir/.claude/hooks/peon-ping/completions.bash ] && source /home/thorgeir/.claude/hooks/peon-ping/completions.bash

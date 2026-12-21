@@ -5,6 +5,9 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
+# Source work bash profile
+source ~/.work-bashrc
+
 # Enable vim commands in bash
 set -o vi
 
@@ -107,7 +110,7 @@ battery () {
 
 todo () {
     # vim -n ~/git/lab/thorgeir/worklogs/worklogs/todo.log
-    vim -n ~/work/todos/todo.md
+    nvim -n ~/work/todos/todo.md
 }
 
 todomd () {
@@ -231,19 +234,13 @@ c3random_drone () {
 # ssh to server with vi as a terminal navigator.
 sshvi () { ssh $@ -t 'bash -o vi'; }
 
-#vpnoffice () {
-#    cd ~
-#    sudo openvpn --config ~/openvpn/office.ovpn
-#    # add username and password (thorgeir, 3jZhpd####)
-#}
 
-vpnoffice () {
-    # Old method: openvpn --auth-retry interact --config ~/openvpn3/client.ovpn
-    openvpn3 session-start --config ~/vpn-configs/profile-193.ovpn
-    # Use old jira.corp.cyren.com credential.
+vpnstatus () {
+    # List current VPN status
+    openvpn3 sessions-list
 }
 
-openvpn-stop () {
+vpnstop () {
     ACTIVE_SESSIONS=$(openvpn3 sessions-list | grep -i 'path' | awk '{p=index($0, ":");print $2}')
     echo $ACTIVE_SESSIONS
     for instance in $ACTIVE_SESSIONS; do
@@ -251,46 +248,6 @@ openvpn-stop () {
     done
 }
 
-
-forticlient () {
-    #cp /etc/resolv.conf /tmp/resolv.conf.backup && (sleep 60; sudo cp -f /tmp/resolv.conf.backup /etc/resolv.conf) &
-
-    echo "SMS METHOD"
-    echo "=========="
-    echo "Go to: https://is.vpn.cyren.com"
-    echo "Type in Master Username and Password"
-    echo "In next window type 'sms' and hit enter."
-    echo "Password for VPN:<free ip password>,<one of sms codes>"
-
-    # Search in lastpass for password, search "forti"
-    /home/thorgeir/forticlient/forticlientsslvpn/fortisslvpn.sh ASH1 thsigurdsson
-    #/home/thorgeir/forticlient/forticlientsslvpn/fortisslvpn.sh IL thsigurdsson
-    # (thsigurdsson,  /a...#) without push
-    #(set -x; sleep 60)
-
-}
-
-vpnc3 () {
-    cd ~
-    # RSA
-    #sudo openvpn --config ~/openvpn/commtouch2.ovpn
-    # add username and password (thsigurdsson, pin and rsa passcode)
-
-    # DUO
-    sudo openvpn --auth-retry interact --config ~/openvpn/c9-duo-openvpn-tcp.conf
-    # add username and password (thsigurdsson, /asolf...:push)
-}
-
-vpnc3 () {
-    cd ~
-    # RSA
-    #sudo openvpn --config ~/openvpn/commtouch2.ovpn
-    # add username and password (thsigurdsson, pin and rsa passcode)
-
-    # DUO
-    sudo openvpn --auth-retry interact --config ~/openvpn/c3-duo-openvpn.conf
-    # add username and password (thsigurdsson, /asolf...#:push)
-}
 
 ##############
 ## DISPLAYS ##
@@ -592,6 +549,14 @@ work_clean () {
     rm ./*.swp
     rm -r ./__pycache__
     rm -r ./.pytest_cache
+}
+
+repo_clean () {
+    echo "Remove unnecessary files and folders"
+    find . -name "*.pyc" -type f -print -delete
+    find . -name "*.swp" -type f -print -delete
+    find . -name "__pycache__" -type d -print -exec rm -rf {} +
+    find . -name ".pytest_cache" -type d -print -exec rm -rf {} +
 }
 
 gitpush () {
@@ -1028,6 +993,14 @@ fkill() {
 # cat file | wc -l | to_dot
 # 1.000.000
 alias to_dot="perl -pe 's/(\d{1,3})(?=(?:\d{3}){1,5}\b)/\1./g'"
+
+help_drone_import () {
+    echo "1. Open the wings on the drone."
+    echo "2. Connect USB-C to USB-C port in PC (left side)."
+    echo "3. Power on - Press the power button once and then press and hold."
+    echo "4. Mount /dev/sdb to /mnt/usb for example."
+    echo "5. Find the media in /mnt/usb/DCIM/*"
+}
 
 help_disk_eject () {
     echo sudo umount /run/media/thorgeir/Elements
@@ -1473,10 +1446,42 @@ pi () {
     sudo pacman -S $1
 }
 
-import_photos () {
-    pushd /home/thorgeir/git/hub/thorgeir/image_tool/
-    bash ./import_image.sh
+import_media () {
+   # $ import_media --event wedding
+   # $ import_media --event "Iceland Aurora" --since 2d
+
+    # pushd /home/thorgeir/git/hub/thorgeir/image_tool/
+    # bash ./import_image.sh
+    # popd
+    pushd /home/thorgeir/git/hub/thorgeir/ingest_images
+    # Invoke the module directly rather than via `just run`, which is what that
+    # recipe expands to anyway. just interpolates {{args}} unquoted, so it
+    # re-splits multi-word arguments no matter how they are quoted here
+    # (--event "Iceland Aurora" would arrive as two arguments).
+    uv run python -m src.ingest_images.__main__ --dest ~/media "$@"
     popd
+}
+
+# Phone (Android/GrapheneOS over MTP) import presets.
+# GrapheneOS exposes whichever profile is active under the same MTP store id,
+# so /store_00010001/DCIM is correct for every profile — the wrappers only tag
+# the event so each profile's media stays distinguishable. Extra args pass
+# through, and a --since / --event you supply overrides the default (the tool
+# keeps the last --event). Let the import run uninterrupted: killing it mid-list
+# wedges the phone's MTP session and needs a USB reset / cable replug.
+#   import_phone --since 2d           # base, whichever profile is connected
+#   import_phone_daily --since 2d     # tag as the daily profile
+#   import_phone_google               # tag as the google profile
+import_phone () {
+    import_media --camera-folder /store_00010001/DCIM "$@"
+}
+
+import_phone_google () {
+    import_phone --event google_profile "$@"
+}
+
+import_phone_daily () {
+    import_phone --event daily_profile "$@"
 }
 
 arch_clean () {
@@ -1565,6 +1570,118 @@ md2pdf() {
     echo "Converted $input_file to $output_file"
 }
 
+
+md2pdf-v2() {
+  if [ -z "$1" ]; then
+    echo "Usage: md2pdf <markdown_file> [margin_in_mm]"
+    return 1
+  fi
+  command -v lowdown >/dev/null 2>&1 || { echo "lowdown not installed"; return 1; }
+  command -v wkhtmltopdf >/dev/null 2>&1 || { echo "wkhtmltopdf not installed"; return 1; }
+
+  local input="$1"
+  local margin="${2:-25}"  # default 25mm if not provided
+  local out_pdf="${input%.md}.pdf"
+
+  # temp workspace
+  local tmpdir
+  tmpdir="$(mktemp -d)"
+  local body_html="$tmpdir/body.html"
+  local full_html="$tmpdir/page.html"
+
+  # Markdown -> HTML fragment
+  lowdown -Thtml "$input" > "$body_html"
+
+  # Wrap with UTF-8 head + font
+  cat > "$full_html" <<'HTML'
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 12pt; line-height: 1.5; }
+  code, pre { font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace; }
+  h1, h2, h3 { page-break-after: avoid; }
+</style>
+</head>
+<body>
+HTML
+
+  cat "$body_html" >> "$full_html"
+  echo "</body></html>" >> "$full_html"
+
+  # HTML -> PDF with global margins
+  wkhtmltopdf \
+    --encoding utf-8 \
+    --margin-top    "${margin}mm" \
+    --margin-bottom "${margin}mm" \
+    --margin-left   "${margin}mm" \
+    --margin-right  "${margin}mm" \
+    "$full_html" "$out_pdf"
+
+  rm -rf "$tmpdir"
+  echo "Converted $input -> $out_pdf (margins: ${margin}mm)"
+}
+
+md2pdf-v3() {
+  if [ -z "$1" ]; then
+    echo "Usage: md2pdf <markdown_file> [margin_in_mm]"
+    return 1
+  fi
+  command -v lowdown >/dev/null 2>&1 || { echo "lowdown not installed"; return 1; }
+  command -v wkhtmltopdf >/dev/null 2>&1 || { echo "wkhtmltopdf not installed"; return 1; }
+
+  local input="$1"
+  local margin="${2:-25}"
+  local out_pdf="${input%.md}.pdf"
+
+  local tmpdir
+  tmpdir="$(mktemp -d)"
+  local body_html="$tmpdir/body.html"
+  local full_html="$tmpdir/page.html"
+
+  lowdown -Thtml "$input" > "$body_html"
+
+  cat > "$full_html" <<'HTML'
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Make absolute paths like /home/... resolve on file:// -->
+<base href="file:///">
+<style>
+  body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 12pt; line-height: 1.5; }
+  code, pre { font-family: "DejaVu Sans Mono", "Noto Sans Mono", monospace; }
+  h1, h2, h3 { page-break-after: avoid; }
+  img { max-width: 100%; height: auto; } /* scale big images to page width */
+</style>
+</head>
+<body>
+HTML
+
+  cat "$body_html" >> "$full_html"
+  echo "</body></html>" >> "$full_html"
+
+  wkhtmltopdf \
+    --enable-local-file-access \
+    --encoding utf-8 \
+    --margin-top    "${margin}mm" \
+    --margin-bottom "${margin}mm" \
+    --margin-left   "${margin}mm" \
+    --margin-right  "${margin}mm" \
+    "$full_html" "$out_pdf"
+
+  rm -rf "$tmpdir"
+  echo "Converted $input -> $out_pdf (margins: ${margin}mm)"
+}
+
+
+
+
 function vpn() {
     # Options:
     #    $ vpn up
@@ -1629,6 +1746,10 @@ work () {
     # TOOD: reset i3
 }
 
+mirror () {
+    bash ~/.screenlayout/meeting_hdmi_mirror.sh
+}
+
 meetingstart () {
     # Pause notifications. Once paused dunst will
     # hold back all notifications. After enabling
@@ -1670,11 +1791,14 @@ headphones () {
 
 
 calis () {
-    pushd ~/git/hub/thorgeir/calendar_icelandic/calendar_icelandic/ >/dev/null
-    poetry run python cal_is.py $@
+    # pushd ~/git/hub/thorgeir/calendar_icelandic/calendar_icelandic/ >/dev/null
+    # poetry run python cal_is.py $@
+    # popd >/dev/null
+    pushd ~/git/hub/thorgeir/calis/ >/dev/null
+    uv run python -m src.calis.__main__ $@
     popd >/dev/null
-
 }
+
 
 wgrep () {
     # $ wgrep <search_string> <optional file>
@@ -1795,8 +1919,11 @@ save () {
     (set -x; mv $@ $dir_name/)
 }
 
+# using cp version
 gsave () {
-    (set -x; cp $1 ~/work/tmp/ && git restore $1)
+    dir_name=~/work/tmp/"$(date +%F)"
+    mkdir -p $dir_name
+    (set -x; cp -r $@ $dir_name/ && git restore $@)
 }
 
 search_in_tests () {
@@ -1862,6 +1989,179 @@ vm-browser-copy-urls () {
 }
 
 
+bumb_and_tag () {
+	# Check for argument
+	if [ -z "$1" ]; then
+	    echo "Usage: bump_and_tag <patch|minor|major>"
+	    exit 1
+	fi
+
+	# Make sure the current branch is 'main'
+	CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+	if [ "$CURRENT_BRANCH" != "main" ]; then
+		echo "Error: You are on branch '$CURRENT_BRANCH'. Switch to 'main' to proceed."
+		exit 1
+	fi
+
+	OLD_VERSION=$(poetry version --short)
+	# Bump version
+	poetry version "$1"
+	NEW_VERSION=$(poetry version --short)
+
+	echo "Version bumped from $OLD_VERSION to $NEW_VERSION in pyproject.toml."
+
+    # Prompt for user confirmation
+    read -p "Do you want to stage pyproject.toml and proceed? (y/N): " CONFIRM
+    if [[ "$CONFIRM" != "y" && "$CONFIRM" != "Y" ]]; then
+        echo "Operation cancelled by user."
+        poetry version "$OLD_VERSION" # Roll back version bump
+        exit 1
+    fi
+	
+	# Commit and tag
+	git add pyproject.toml
+	git commit -m "Bump version from $OLD_VERSION to $NEW_VERSION"
+	git tag -a "v$NEW_VERSION" -m "Release v$NEW_VERSION"
+	git push
+	git push origin "v$NEW_VERSION"
+	
+	echo "Version bumped from $OLD_VERSION to $NEW_VERSION and tag created."
+}
+
+last_month_report() {
+    last_month=$(date --date='last month' +%Y-%m)
+    start_date="${last_month}-01"
+    end_date=$(date --date="${start_date} +1 month" +%Y-%m-%d)
+   
+    echo $start_date
+    echo $end_date
+    timew month "$start_date" - "$end_date"
+}
+
+current_month_report() {
+    current_month=$(date +%Y-%m)
+    start_date="${current_month}-01"
+    end_date=$(date --date="${start_date} +1 month" +%Y-%m-%d)
+
+    timew month "$start_date" - "$end_date"
+}
+
+timew_expected_working_hours () {
+    local month=$1;
+    local year=$(date +%Y)
+    working_days=$(cd /home/thorgeir/git/hub/thorgeir/working_days/ && uv run python working_days.py $year $month)
+    echo $(($working_days * 8))
+}
+
+timew_lastmonth_expected_working_minutes () {
+    lastmonth=$(date --date="last month" +"%m")
+    lastmonth_working_hours=$(timew_expected_working_hours $lastmonth)
+    echo $(($lastmonth_working_hours * 60))
+}
+
+# NOT SUPPORTED YET, THE WORKING_DAYS REPO NEED TO
+# SUPPORT PARTIAL MONTH FROM THE CURRENT DATE. 
+# timew_currentmonth_expected_working_minutes () {
+#     currentmonth=$(date +"%m")
+#     currentmonth_working_hours=$(timew_expected_working_hours $currentmonth)
+#     echo $(($currentmonth_working_hours * 60))
+# }
+
+timew_lastmonth_tracked_in_minutes () {
+    timew month :lastmonth | grep Tracked | tail -n1 | cut -d'd' -f2- | sed 's/ //g' | cut -d':' -f1,2 | awk -F: '{print ($1 * 60) + $2}'
+}
+
+timew_lastmonth_tracked_diff_in_hours () {
+    # This function calculates how many hours I
+    # went over or went under expected working hours last month.
+    expected_min=$(timew_lastmonth_expected_working_minutes)
+    tracked_min=$(timew_lastmonth_tracked_in_minutes)
+
+    diff=$((tracked_min - expected_min))
+    hours=$((diff / 60))
+    minutes=$((diff % 60))
+
+    printf "%02d:%02d\n" "$hours" "$minutes"
+}
+
+timew_week () {
+    timew summary :week
+}
+
+tsw () {
+    timew_week
+}
+
+twstart () {
+    timew start work $1
+}
+
+# -------------------------
+# ==== START SSH-AGENT ====
+# -------------------------
+# Resources:
+# * Script.: https://web.archive.org/web/20210508094309/http://mah.everybody.org/docs/ssh
+# * Comment: https://stackoverflow.com/questions/18880024/start-ssh-agent-on-login#comment40394207_18915067
+#
+# This should only request passphrase per reboot.
+# First you open the terminal it asks for passphrase.
+# Note that this is optional to add the passphrase.
+
+SSH_ENV="$HOME/.ssh/env"
+
+function start_agent {
+     echo "Initialising new SSH agent..."
+     /usr/bin/ssh-agent | sed 's/^echo/#echo/' > "${SSH_ENV}"
+     echo succeeded
+     chmod 600 "${SSH_ENV}"
+     . "${SSH_ENV}" > /dev/null
+     /usr/bin/ssh-add;
+}
+
+# Source SSH settings, if applicable
+
+if [ -f "${SSH_ENV}" ]; then
+     . "${SSH_ENV}" > /dev/null
+     #ps ${SSH_AGENT_PID} doesn't work under cywgin
+     ps -ef | grep ${SSH_AGENT_PID} | grep ssh-agent$ > /dev/null || {
+         start_agent;
+     }
+else
+     start_agent;
+fi
+
+# -------------------------
+# ==== END SSH-AGENT ====
+# -------------------------
+
+xct() {
+    # Method generated by ChatGPT 5.1
+    #
+    # Example usage:
+    # $ pass my/secret/location | xct 5
+    # This will store the text to clipboard for 5 seconds.
+
+    local timeout="${1:-10}"
+
+    # Read all stdin into a variable
+    local secret
+    secret="$(cat)"
+
+    # Copy to clipboard
+    printf "%s" "$secret" | xclip -selection clipboard
+
+    echo "Copied to clipboard. Will clear in ${timeout}s..."
+
+    # Clear clipboard after timeout
+    ( sleep "$timeout" && printf "" | xclip -selection clipboard ) &
+
+    # In wayland:
+    # printf "%s" "$secret" | wl-copy
+    # ( sleep "$timeout" && printf "" | wl-copy ) &
+}
+
+
+
 
 # poetry () {
 #     # This is a hax! Make sure not use that in new syst
@@ -1874,6 +2174,8 @@ vm-browser-copy-urls () {
 #     /home/thorgeir/.local/share/pipx/venvs/poetry/bin/poetry $@
 # }
 
+export PATH="$HOME/bin/command_line_tools:$PATH"
+
 export PYENV_ROOT="$HOME/.pyenv/pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
@@ -1883,6 +2185,9 @@ eval "$(pyenv virtualenv-init -)"
 
 # source /usr/share/nvm/init-nvm.sh
 [[ -r "/usr/share/z/z.sh" ]] && source /usr/share/z/z.sh
+
+# To make Goland IDE work, it couldn't find the runtime.
+# export JAVA_HOME=/usr/lib/jvm/java-23-openjdk
 
 export POETRY_BIN="$HOME/.local/bin"
 export PATH="$POETRY_BIN:$PATH"
@@ -1899,7 +2204,24 @@ export PATH=$PATH:/home/thorgeir/.emacs.d/bin
 # Krew is a kubectl plugin manager.
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
+export PATH="$HOME/bin:$PATH"
+
+
 
 
 # export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$(python3.12 -c "import sysconfig; print(sysconfig.get_config_var('LIBDIR'))")
 # >>> TRANSLATES TO >>>$LD_LIBRARY_PATH:/home/thorgeir/.pyenv/pyenv/versions/3.11.6/lib
+# source "$HOME/.cargo/env"
+
+# pnpm
+export PNPM_HOME="/home/thorgeir/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# peon-ping quick controls
+alias peon="bash /home/thorgeir/.claude/hooks/peon-ping/peon.sh"
+[ -f /home/thorgeir/.claude/hooks/peon-ping/completions.bash ] && source /home/thorgeir/.claude/hooks/peon-ping/completions.bash
+alias mmdc='mmdc -p ~/.config/mmdc-puppeteer.json'
