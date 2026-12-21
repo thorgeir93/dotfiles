@@ -1,15 +1,8 @@
-alias ipython_cb='LD_LIBRARY_PATH=/export/unicomplex_data/unicomplex/mounts/wr/scratchpad/saevar/couchbase_so/:$LD_LIBRARY_PATH ipython'
-
 alias tmux='TERM=xterm-256color tmux'
 
 alias vb='vim /home/thorgeir/.bashrc'
 
 alias vim="nvim"
-
-alias db="cd ~/gitlab/thorgeir/db_queries"
-alias gl="cd ~/git/lab"
-alias glt="cd ~/git/lab/thorgeir"
-alias gltw="cd ~/git/lab/thorgeir/worklogs"
 
 alias xcp="xclip -selection clipboard"
 
@@ -38,11 +31,6 @@ alias pf="fzf --preview='less {}' --bind shift-up:preview-page-up,shift-down:pre
 # 
 alias sprunge='curl -F "sprunge=<-" http://sprunge.us'
 
-alias gl='cd /home/thorgeir/git/lab/'
-alias gltf='cd /home/thorgeir/git/lab/threatlookup/feed2phisherman/'
-alias gltl='cd /home/thorgeir/git/lab/threatlookup/linkfunnel/'
-alias gltlp='cd /home/thorgeir/git/lab/threatlookup/linkfunnel/pipeline/'
-
 alias bat="/usr/local/bat/bat"
 #alias cheat="/usr/local/cheat"
 
@@ -56,14 +44,6 @@ alias tstart='cd /var/log/tmux/ && tmux -vvv'
 # viewers.
 alias vncviewer='vncviewer -Shared'
 
-# For the office network.
-#alias chrome='google-chrome --explicitly-allowed-ports=6668 --proxy-pac-url="http://jira-proxy.mordor.local/proxy.pac"' 
-alias chrome='google-chrome --explicitly-allowed-ports=6668 --proxy-pac-url="http://10.101.255.240/proxy.pac"' 
-# USE chrome_proxy command instead ! see `vim /usr/bin/chrome_proxy`
-
-# I use files instead.
-#alias c3devwritedb='mysql --defaults-extra-file=/home/thorgeir/.config/mysql/write-dev-config'
-
 # vim-movement in ipyton as a default option.
 alias ipython='ipython --TerminalInteractiveShell.editing_mode=vi'
 
@@ -75,45 +55,8 @@ alias unetbootin='sudo QT_X11_NO_MITSHM=1 unetbootin'
 alias pdfviewer='okular'
 alias pdfviewer2='zathura'
 alias openshot='/home/thorgeir/Downloads/'
-alias senv='source /export/unicomplex_data/unicomplex/env.sh'
 
 alias ssh_vi="ssh $@ -lt 'bash -o vi';"
-
-# Opens the 8081, 9000 and 8443 (minikube) tunnels to dev in one connection.
-alias dev-minikube-tunnels='ssh -N dev-minikube'
-
-#
-# UNICOMPLEX DIRECTORIES SHORTCUTS
-#
-# Changing directories in the unicomplex repository.
-repository=/export/unicomplex_data/unicomplex/
-
-alias ux='cd $repository'
-alias uxk='cd $repository/kafka'
-alias uxt='cd $repository/task'
-alias uxp='cd $repository/module/python'
-alias uxa='cd $repository/module/python/abutils/tools'
-alias uxplf='cd $repository/module/python/linkfunnel'
-alias uxtlf='cd $repository/task/linkfunnel'
-alias uxplm='cd $repository/module/python/linkmonitor'
-alias uxpth='cd $repository/module/python/thorgeir_utils'
-alias uxpab='cd $repository/module/python/abutils/tools'
-alias uxpabu='cd $repository/module/python/abutils/tools/url_tool'
-alias uxtlm='cd $repository/task/linkmonitor'
-alias uxtvt='cd $repository/task/virustotal_feed'
-alias uxtdow='cd $repository/task/downloaders'
-alias uxtsc='cd $repository/task/scaleway_ip_rotator'
-alias uxtsm='cd $repository/task/sandbox_monitoring'
-
-# SANDBOX DIRECTORIES SHORTCUTS
-#
-sb_repository=/home/thorgeir/gitlab/sandbox_array
-alias sb='cd $sb_repository'
-alias sba='cd $sb_repository/aptlab'
-alias sbac='cd $sb_repository/aptlab/cuckoo'
-alias sbap='cd $sb_repository/aptlab/payload'
-alias sbcca='cd $sb_repository/cuckoo/cuckoo_api'
-alias sbdep='cd $sb_repository/sandbox_array_deployment'
 
 # Let you know when the command has finished.
 # E.g. $ sleep 10 | alert
@@ -127,9 +70,6 @@ alias config='/usr/bin/git --git-dir=/home/thorgeir/.cfg/ --work-tree=/home/thor
 
 alias slack-term='/usr/bin/slack-term -config ~/.config/slack-term/slack-term.json'
 
-alias gv="cd ~/git/hub/varist-dev/"
-alias training="cd /export/unicomplex_data/unicomplex/mounts/dsfa/ha-training-results/training"
-alias dt="cd ~/git/hub/varist-dev/data-team/"
 
 # Terminal (urxvt) light/dark theme toggle. See ~/.local/bin/term-theme.
 alias lightmode="term-theme light"

@@ -28,7 +28,6 @@ set paste
 " Add all subdirectories in current location to vim-path.
 set path+=.
 "set path+=**
-"set path+=/export/unicomplex_data/unicomplex/module/python/**
 
 " Show the file/folder search result in a text bar above the search bar.
 set wildmenu
@@ -279,7 +278,6 @@ endfunction
 function! Todo_init()
 	"execute "<ESC>?.*\S.*\n<CR>jjO# <ESC>:r !date +\%Y-\%m-\%d<ESC>kJj:noh<CR><ESC><F2><ESC>o<ESC>kA"
 	"execute "normal \<ESC>?.*\S.*\n\<CR>jjO# \<esc>:r !date +\%Y-\%m-\%d<esc>kJj:noh<CR><esc><F2><esc>o<esc>kA"
-  	"execute "insert Check slack, email, meetings (add alert if any), Precis Feed graph, Linkfunnel Graph"
 	execute "normal i  - [ ] () Check slack, email, daily graphs"
 	execute "normal o- [ ] () Check meetings (add alert if any)"
 
@@ -471,53 +469,6 @@ endfunction
 ""let g:dbext_default_display_cmd_line = 1
 "
 "
-"" Change the default profile by write
-"" in your vim (modeline) command, like so:
-""   /*dbext: profile=c3_dev_write_thorgeir*/
-"Let g:dbext_default_profile_c3_read_thorgeir ='type=MYSQL:user=thorgeir:passwd=`cat /home/thorgeir/.config/mysql/thorgeirp.txt`:host=db-read.c3.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_write_thorgeir='type=MYSQL:user=thorgeir:passwd=`cat /home/thorgeir/.config/mysql/thorgeirp.txt`:host=db-write.c3.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_read_drone    ='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=db-read.c3.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_write_drone   ='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=db-write.c3.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_ms_read_drone   ='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=c3multiscannerdb01.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_dev_write_thorgeir='type=MYSQL:user=thorgeir:passwd=`cat /home/thorgeir/.config/mysql/thorgeirp.txt`:host=c3dev-db01.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_uni_read_drone='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=10.3.18.41:port=3306'
-"Let g:dbext_default_profile_c3_lm_drone='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=production-mysql-linkmon-ash1-001.threatlab.ash1.cynet:port=3306'
-"Let g:dbext_default_profile_c3_lm_read_drone='type=MYSQL:user=drone:passwd=assimilatethis:host=10.3.18.32:port=3306'
-"Let g:dbext_default_profile_c3_lm_thorgeir='type=MYSQL:user=thorgeir:passwd=`cat /home/thorgeir/.config/mysql/thorgeirp.txt`:host=c3db04.amadis.com:port=3306'
-"
-""mysql --user=apt_user --host=c4sbdb01 --password=Pr0nt0@pt
-""let g:dbext_default_profile_c4_sb_read_apt_user='type=MYSQL:user=apt_user:passwd=`cat /home/thorgeir/.config/mysql/sb.txt`:host=c4sbdb01.amadis.com:port=3306'
-"Let g:dbext_default_profile_c4_sb_read_apt_user='type=MYSQL:user=apt_user:passwd=Pr0nt0@pt:host=c4sbdb01.amadis.com:port=3306'
-"
-"Let g:dbext_default_profile_c3_fooze_read_drone   ='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=10.3.18.41:port=3306'
-"Let g:dbext_default_profile_c4_ipgever_write_root='type=MYSQL:user=root:host=c4ipgever01.amadis.com'
-""let g:dbext_default_profile_c3_sb_write_sba_api='type=MYSQL:user=sba_api:passwd=Pr0nt0API:host=c3sandboxnursery05.amadis.com'
-"
-""let g:dbext_default_profile_c3_unimatrix_drone    ='type=MYSQL:user=drone:passwd=`cat /home/thorgeir/.config/mysql/dronep`:host=c3unicomplexdb01.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_db05_read_drone='type=MYSQL:user=drone:passwd=assimilatethis:host=c3db05.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_logdata_read_slackbot='type=MYSQL:user=slackbot:passwd=gettowork:host=c3logdatadb02.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_db03_read_drone='type=MYSQL:user=drone:passwd=assimilatethis:host=c3db03.amadis.com:port=3306'
-"Let g:dbext_default_profile_c3_sb_write_root='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=10.3.32.80'
-"
-"Let g:dbext_default_profile_c3_yara_read_drone='type=MYSQL:user=drone:passwd=assimilatethis:host=c3yaradb01.amadis.com'
-"
-""
-"" SANDBOX
-""
-"Let g:dbext_default_profile_c3_sb_write_root='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=10.3.32.80'
-"Let g:dbext_default_profile_c3_dev_old_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=c3unicmplx13.amadis.com:port=3306'
-"
-"Let g:dbext_default_profile_c3_dev_sb_write_apt_user='type=MYSQL:user=apt_user:passwd=Pr0nt0@pt:host=c3sandboxnursery05.amadis.com'
-"Let g:dbext_default_profile_c3_dev_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=c3sandboxnursery05.amadis.com'
-"" let g:dbext_default_profile_c3_pro_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=c3sandboxsql01.amadis.com'
-""let g:dbext_default_profile_c3_pro_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=production-sandboxsql-ash1-001.threatlab.ash1.cynet'
-"Let g:dbext_default_profile_c3_pro_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=production-mysql-sandbox-ash1-001.threatlab.ash1.cynet'
-"
-"
-"" Berlin
-"Let g:dbext_default_profile_ber1_pro_sb_write_api_user='type=MYSQL:user=api_user:passwd=Pr0nt0API:host=production-av-mysql-sandbox-ber1-001.ber1.cynet'
-"
-"Let g:dbext_default_profile = 'c3_write_thorgeir'
 "
 "
 "

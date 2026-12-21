@@ -5,8 +5,8 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
-# Source work bash profile
-source ~/.work-bashrc
+# Source work bash profile (private, optional)
+[ -f ~/.work-bashrc ] && source ~/.work-bashrc
 
 # Enable vim commands in bash
 set -o vi
@@ -108,23 +108,6 @@ battery () {
     bash ~/.config/i3/microprograms/notify_battery.sh
 }
 
-todo () {
-    # vim -n ~/git/lab/thorgeir/worklogs/worklogs/todo.log
-    nvim -n ~/work/todos/todo.md
-}
-
-todomd () {
-    #pushd ~/git/hub/thorgeir-travel/worklogs/
-    mkdir -p ~/work/notes
-    pushd ~/work/notes
-    vim -n todo.markdown
-    popd
-}
-
-todomu () {
-    vim -n ~/git/lab/thorgeir/worklogs/worklogs/todo_malware_urls.log
-}
-
 ###############
 ## MOVEMENTS ##
 ###############
@@ -204,49 +187,9 @@ setlang () {
 #############
 ## VPN/SSH ##
 #############
-c3emulator () {
-    user='thorgeir'
-    host='c3unicmplx'
-    number=31
-    rest='.amadis.com'
-    ssh $user'@'$host$number$rest
-}
-
-c3drone () {
-    # c3drone 23
-    user='drone'
-    host='c3unicmplx'
-    number=$1
-    rest='.amadis.com'
-    name=$user'@'$host$number$rest
-    ssh $name
-}
-
-c3random_drone () {
-    # Machines I'm pretty sure are OK are listed first
-    drones=(23 01 03 04 05 06 07 12 15 16 17 18 19 22 24 25 26)
-    randf=("${drones[RANDOM % ${#drones[@]}]}")
-    cmd="ssh drone@c3unicmplx$randf.amadis.com"
-    echo $cmd
-    $cmd
-}
-
 # ssh to server with vi as a terminal navigator.
 sshvi () { ssh $@ -t 'bash -o vi'; }
 
-
-vpnstatus () {
-    # List current VPN status
-    openvpn3 sessions-list
-}
-
-vpnstop () {
-    ACTIVE_SESSIONS=$(openvpn3 sessions-list | grep -i 'path' | awk '{p=index($0, ":");print $2}')
-    echo $ACTIVE_SESSIONS
-    for instance in $ACTIVE_SESSIONS; do
-        openvpn3 session-manage --disconnect --session-path ${instance};
-    done
-}
 
 
 ##############
@@ -423,16 +366,6 @@ xp () {
     echo $(xclip -selection clipboard -o)
 }
 
-##
-## Work
-##
-daily_browsing () {
-    google-chrome --app=https://10.105.15.40/d/EXsm2tnnk/precis-futterkorb?orgId=1&from=now-2d&to=now&refresh=1m
-    google-chrome --app=http://production-grafana-ash1-001.threatlab.ash1.cynet/d/000000001/virus-lab?orgId=2
-    google-chrome --app="http://production-es-stats-master-ash1-001.threatlab.ash1.cynet/app/kibana#/dashboard/370afc00-19d4-11eb-83ac-1dfb9b48f17e?_g=(refreshInterval:(pause:!t,value:0),time:(from:now-7d,mode:quick,to:now))&_a=(description:'',filters:!(),fullScreenMode:!f,options:(darkTheme:!t,hidePanelTitles:!f,useMargins:!t),panels:!((embeddableConfig:(),gridData:(h:13,i:'1',w:48,x:0,y:56),id:a2fc2700-19d3-11eb-83ac-1dfb9b48f17e,panelIndex:'1',type:visualization,version:'6.8.2'),(embeddableConfig:(),gridData:(h:12,i:'3',w:48,x:0,y:0),id:'4d2848c0-5b02-11eb-83ac-1dfb9b48f17e',panelIndex:'3',type:visualization,version:'6.8.2'),(embeddableConfig:(),gridData:(h:12,i:'4',w:48,x:0,y:12),id:'786ecce0-5b0a-11eb-83ac-1dfb9b48f17e',panelIndex:'4',type:visualization,version:'6.8.2'),(embeddableConfig:(),gridData:(h:10,i:'5',w:48,x:0,y:46),id:'21923460-5cc3-11eb-83ac-1dfb9b48f17e',panelIndex:'5',type:visualization,version:'6.8.2'),(embeddableConfig:(),gridData:(h:10,i:'6',w:48,x:0,y:24),id:'29eaffc0-60a1-11eb-83ac-1dfb9b48f17e',panelIndex:'6',type:visualization,version:'6.8.2'),(embeddableConfig:(),gridData:(h:12,i:'7',w:48,x:0,y:34),id:'0cb1e420-60a4-11eb-83ac-1dfb9b48f17e',panelIndex:'7',type:visualization,version:'6.8.2')),query:(language:lucene,query:''),timeRestore:!f,title:'Linkfunnel%20-%20Malware%20URLs%20from%20Fooze',viewMode:view)"
-    exit 0
-}
-
 ##########################
 ## COMMAND-LINE SCRIPTS ##
 ##########################
@@ -464,11 +397,6 @@ facebook_photo () {
     echo 'mkdir -p shrink; for img in $(ls *.jpg); do (set -o xtrace; magick $img -resize '2048x2048' -quality 85 ./shrink/$img); done'
 }
 
-c3_connect_to_specific_host () {
- echo "ssh -L 8080:c3blowfishclient02.amadis.com:80 10.101.1.14"
- echo "then run localhost:8080"
-}
-
 
 t () {
     # Create given number of panes in the current tmux window/session.
@@ -485,19 +413,6 @@ sbl () {
     source ~/virtualenvs/black/bin/activate
 }
 
-SQL_TASK_PATH=~/git/lab/thorgeir/db_queries/ash1/unicomplex
-sqltaskr() {
-    pushd ${SQL_TASK_PATH}
-    vim ash1_unicomplex_read.sql
-    popd
-}
-
-sqltaskw() {
-    pushd ${SQL_TASK_PATH}/
-    vim ash1_unicomplex_write.sql
-    popd
-}
-
 tmux_panes_filelines() {
     # Iterate through given file and send each line to tmux panes.
     filepath=${1}; shift
@@ -506,10 +421,6 @@ tmux_panes_filelines() {
         #tmux send-keys -t ${pane_nr} $(sed -n ${pane_nr}p ${filepath});
         tmux send-keys -t ${pane_nr} $(1 + $pane_nr);
     done
-}
-
-kd () {
-    kubectl --context=dev-qlab-oidc $@
 }
 
 #
@@ -541,14 +452,6 @@ xs () {
 
 helptmux () {
     echo '"C-a + =" - List all copy history'
-}
-
-work_clean () {
-    echo "Remove unnecessary files and folders"
-    rm ./*.pyc
-    rm ./*.swp
-    rm -r ./__pycache__
-    rm -r ./.pytest_cache
 }
 
 repo_clean () {
@@ -709,90 +612,6 @@ helm_mode () {
 }
 
 
-ksl () {
-    # Kubernetes Staging Linkfunnel-pipelines
-    k9s --kubeconfig ~/.kube/config --context qlab-threatlab-ash1 --namespace linkfunnel-pipeline
-}
-
-kpu () {
-    # Kubernetes Production url-pipelines
-    k9s --kubeconfig ~/.kube/config --context prd_collective_ash1 --namespace url-pipelines
-}
-
-repoinit () {
-    # $ repo_init feed2phisherman/pipeline phisherman_db_to_resubmit TL-1662
-    #repo_path=${1}; shift
-    repo_name=${1}; shift
-    ticket=${1}; shift
-
-    PY_VERSION="3.10"
-
-    cp -r ~/git/lab/threatlookup/repository_example ./${repo_name}
-
-    cd ${repo_name}
-
-    # Update CHANGELOG file.
-    echo "" >> CHANGELOG.rst
-    echo "[0.1.0] - $(date --utc +%F)" >> CHANGELOG.rst
-    echo "====================" >> CHANGELOG.rst
-    echo "" >> CHANGELOG.rst
-    echo "Initilize" >> CHANGELOG.rst
-    echo "~~~~~~~~~" >> CHANGELOG.rst
-    echo "" >> CHANGELOG.rst
-    echo "* Ticket: ${ticket}" >> CHANGELOG.rst
-
-    # TODO Change docs/conf.py gitlab path using repo_path and repo_name
-
-    # Describe the project.
-    vim README.rst
-
-    poetry init --name "${repo_name}" --python "^${PY_VERSION}.0" \
-        --author "Þorgeir Sigurðsson <thorgeir.sigurdsson@cyren.com>" \
-        --dev-dependency pytest:^6.2.4 \
-        --dev-dependency mypy:^0.910 \
-        --dev-dependency pytest-cov:^2.12.1 \
-        --dev-dependency pytest-xdist:^2.5.0 \
-        --dev-dependency pylint:^2.13.5 \
-        --dev-dependency flake8:^4.0.1 \
-        --dev-dependency black:22.3.0 \
-        --dev-dependency Sphinx:^4.3.2 \
-        --dev-dependency sphinx-autobuild:^2021.3.14 \
-        --dev-dependency sphinx-rtd-theme:^1.0.0 \
-        --dev-dependency autodoc-pydantic:^1.6.1 \
-        --dev-dependency sphinxcontrib-spelling:^7.3.2 \
-        --dev-dependency sphinx_mdinclude:^0.5.1 \
-        --dev-dependency flake8-pylint:^0.1.3
-
-    poetry env use /home/thorgeir/.pyenv/shims/python${PY_VERSION}
-
-    poetry install
-
-
-    doc_dir=docs
-
-    poetry run sphinx-quickstart \
-        --ext-coverage --ext-viewcode --ext-autodoc --sep \
-        --extensions="sphinxcontrib.spelling,sphinx_rtd_theme,sphinx.ext.todo" \
-        --makefile --release 0.1.0 -v 0.1.0 \
-        --author "Thorgeir Sigurdsson <thorgeir.sigurdsson@cyren.com>" \
-        --language "en" \
-        --project "${repo_name}" \
-        ${doc_dir}
-
-     # Use sphinx_rtd_theme theme instead of default one
-     sed -i 's/html_theme = .*/html_theme = "sphinx_rtd_theme"/' ./${doc_dir}/"source"/conf.py
-}
-
-
-kslf () {
-    # View [K]ubernetes [S]taging [L]ink[f]unnel
-    k9s --kubeconfig ~/.kube/config --context qlab-threatlab-ash1 --namespace linkfunnel-pipeline
-}
-
-kplf () {
-    # View [K]ubernetes [S]taging [L]ink[f]unnel
-    k9s --kubeconfig ~/.kube/config --context prd_collective_ash1 --namespace linkfunnel-pipeline
-}
 
 
 
@@ -901,10 +720,9 @@ gr () {
         echo "x) [Enter Sphinx mode]"
         echo "h) [Enter Helm mode]"
         echo "f) [Enter Formatting/Check]"
-        echo "r) source /export/unicomplex_data/unicomplex/env.sh && source set_global_env.sh && poetry run process_start"
         echo "e) exit"
-        read -p "" absdcpuotxhrfe
-        case $absdcpuotxhrfe in
+        read -p "" absdcpuotxhfe
+        case $absdcpuotxhfe in
             [Aa]* ) lbreak; run_all_tests; lbreak; ;;
             [Bb]* ) lbreak; gb; lbreak; ;;
             [Ss]* ) lbreak; git status; lbreak; ;;
@@ -918,7 +736,6 @@ gr () {
             [Xx]* ) lbreak; sphinx_mode; lbreak; ;;
             [Ff]* ) lbreak; poetry_formatting; lbreak; ;;
             [Hh]* ) lbreak; helm_mode; lbreak; ;;
-            [Rr]* ) lbreak; source /export/unicomplex_data/unicomplex/env.sh && source set_global_env.sh && poetry run process_start; lbreak; ;;
             #[Ll]* ) lbreak; cd "$(dirname "$(find . -type d -name templates | head -1)")" && helm lint && helm ; lbreak; ;;
             [Ee]* ) echo exit && break;;
             * ) echo exit && break;;
@@ -957,10 +774,6 @@ git_push () {
     echo "Use Ctrl+v to paste the URL."
 }
 
-
-dbuni () {
-    vim ~/git/lab/thorgeir/db_queries/ash1/unicomplex/ash1_unicomplex_write.sql
-}
 
 #copy () {
 #    # Copy file name and use paste command to copy from the newly copy file.
@@ -1283,14 +1096,6 @@ embla () {
 
 default_browser () {
     vim ~/.config/mimeapps.list
-}
-
-work_clean () {
-    echo "Remove unnecessary files and folders"
-    rm ./*.pyc
-    rm ./*.swp
-    rm -r ./__pycache__
-    rm -r ./.pytest_cache
 }
 
 
@@ -1734,18 +1539,6 @@ home_office () {
     (set -x; bash ~/.screenlayout/home-office-hdmi2.sh)
 }
 
-work () {
-    # Activate big monitor as well increase size in the laptop.
-    bash ~/.screenlayout/travelshift-hdmi1.sh
-
-    # Turn of VPN connection.
-    nmcli connection down megas 
-
-    sleep 1
-
-    # TOOD: reset i3
-}
-
 mirror () {
     bash ~/.screenlayout/meeting_hdmi_mirror.sh
 }
@@ -1912,20 +1705,6 @@ audio () {
     echo "alsamixer - Command line audio configuration [M (mute)]"
 }
 
-save () {
-    # Move all given files to tmp folder.
-    dir_name=~/work/tmp/"$(date +%F)"
-    mkdir -p $dir_name
-    (set -x; mv $@ $dir_name/)
-}
-
-# using cp version
-gsave () {
-    dir_name=~/work/tmp/"$(date +%F)"
-    mkdir -p $dir_name
-    (set -x; cp -r $@ $dir_name/ && git restore $@)
-}
-
 search_in_tests () {
     grep_word=$1; shift
     for tf in $(find . -type f -name "test_*" | grep -v .pyc); do cat $tf | grep "$grep_word"; done
@@ -1963,10 +1742,6 @@ sp3 () {
 
 i3config () {
    vim ~/.config/i3/config 
-}
-
-varist-dev () {
-    cd ~/git/hub/varist-dev/
 }
 
 timewid () {
